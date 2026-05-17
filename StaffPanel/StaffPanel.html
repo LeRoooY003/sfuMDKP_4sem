@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель сотрудника | GLIDE</title>
+    <link rel="stylesheet" href="StaffPanel.css">
+</head>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyBvTUKyMmMbAeaPGjthVaIlrLiTQ6h1Q44",
+    authDomain: "glide-46a7a.firebaseapp.com",
+    projectId: "glide-46a7a",
+    storageBucket: "glide-46a7a.firebasestorage.app",
+    messagingSenderId: "134406737540",
+    appId: "1:134406737540:web:afd566595eed2c3fb8fcd1",
+    measurementId: "G-ZGY7N1SPZB"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+
+<body>
+
+    <!-- Шапка -->
+    <header>
+        <div class="header-content">
+            <a href="index.html" class="logo">
+                GLIDE
+                <span class="logo-subtitle">автопрокат</span>
+            </a>
+            <div class="user-info">
+                <div class="user-details">
+                    <span class="user-name">Петров А.С.</span>
+                    <span class="user-shift">Смена: 08:00 – 20:00</span>
+                </div>
+                <a href="login.html" class="logout-btn">Выйти</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <div class="dashboard">
+            
+            <!-- Левая колонка: Клиент -->
+            <div class="card">
+                <h2 class="card-title">Работа с клиентом</h2>
+                
+                <div class="form-group">
+                    <label>Поиск (Телефон или ФИО)</label>
+                    <input type="text" class="form-control" placeholder="+7 (999) 000-00-00">
+                </div>
+                
+                <div class="form-group">
+                    <label>ФИО клиента</label>
+                    <input type="text" class="form-control" value="Иванов Иван Иванович" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label>Телефон</label>
+                    <input type="text" class="form-control" value="+7 (999) 123-45-67" readonly>
+                </div>
+                
+                <div class="form-group">
+                    <label>Статус</label>
+                    <div class="status-badge status-vip">
+                        Постоянный клиент (Скидка 10%)
+                    </div>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn btn-primary">Найти</button>
+                    <button class="btn btn-secondary">Новый клиент</button>
+                </div>
+            </div>
+
+            <!-- Правая колонка: Оформление -->
+            <div class="card">
+                <h2 class="card-title">Оформление аренды</h2>
+                
+                <div class="form-group">
+                    <label>Автомобиль</label>
+                    <select class="form-control">
+                        <option>Toyota Camry 2020 (А123ВС77)</option>
+                        <option>BMW X5 2021 (В456ОР77)</option>
+                        <option>Kia Rio 2022 (К789МН77)</option>
+                        <option>Mercedes E-Class 2021 (М111ОР77)</option>
+                    </select>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Дата выдачи</label>
+                        <input type="date" class="form-control" value="2026-04-24">
+                    </div>
+                    <div class="form-group">
+                        <label>Дата возврата</label>
+                        <input type="date" class="form-control" value="2026-04-29">
+                    </div>
+                </div>
+                
+                <!-- Калькулятор -->
+                <div class="price-calc">
+                    <div class="calc-row">
+                        <span>Стоимость в сутки</span>
+                        <span>2 800 ₽</span>
+                    </div>
+                    <div class="calc-row">
+                        <span>Количество дней</span>
+                        <span>5 дней</span>
+                    </div>
+                    <div class="calc-row">
+                        <span>Коэффициент</span>
+                        <span>1.0</span>
+                    </div>
+                    <div class="calc-row discount">
+                        <span>Скидка (10%)</span>
+                        <span>-1 400 ₽</span>
+                    </div>
+                    <div class="calc-row total">
+                        <span>Итого к оплате</span>
+                        <span>12 600 ₽</span>
+                    </div>
+                </div>
+                
+                <div class="btn-group vertical">
+                    <button class="btn btn-primary btn-block">Оформить договор</button>
+                    <div class="action-row">
+                        <button class="btn btn-outline">Выдача авто</button>
+                        <button class="btn btn-outline">Прием авто</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 GLIDE Staff Panel. v1.0</p>
+    </footer>
+
+</body>
+</html>

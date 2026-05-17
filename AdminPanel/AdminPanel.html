@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель | Автопрокат</title>
+    <link rel="stylesheet" href="AdminPanel.css">
+</head>
+
+<body>
+    <!-- Боковое меню -->
+    <aside class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">GLIDE</div>
+            <div class="admin-name">Администратор</div>
+        </div>
+        
+        <nav class="sidebar-nav">
+            <button class="nav-btn active" data-tab="dashboard">
+                <span></span> Статистика
+            </button>
+            <button class="nav-btn" data-tab="cars">
+                <span></span> Автопарк
+            </button>
+            <button class="nav-btn" data-tab="clients">
+                <span></span> Клиенты
+            </button>
+            <button class="nav-btn" data-tab="orders">
+                <span></span> Заказы
+            </button>
+            <button class="nav-btn" data-tab="settings">
+                <span></span> Настройки
+            </button>
+            <button class="nav-btn" data-tab="reports">
+                <span></span> Отчеты
+            </button>
+        </nav>
+        
+        <div class="sidebar-footer">
+            <a href="../LoginPage/LoginPage.html" class="logout-btn">← Выйти</a>
+        </div>
+    </aside>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        <!-- Статистика -->
+        <div id="dashboard" class="tab-content active">
+            <h1>Статистика</h1>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <div class="stat-label">Доход за неделю</div>
+                        <div class="stat-value">185 000₽</div>
+                        <div class="stat-change positive">+12% к прошлой неделе</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <div class="stat-label">Всего автомобилей</div>
+                        <div class="stat-value">45</div>
+                        <div class="stat-change">25 доступно</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <div class="stat-label">Постоянных клиентов</div>
+                        <div class="stat-value">87</div>
+                        <div class="stat-change positive">+5 новых</div>
+                    </div>
+                </div>
+                
+                <div class="stat-card">
+                    <div class="stat-info">
+                        <div class="stat-label">Штрафов за месяц</div>
+                        <div class="stat-value">12</div>
+                        <div class="stat-change negative">+3 500₽</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="quick-actions">
+                <h2>Быстрые действия</h2>
+                <button class="action-btn primary" onclick="showAddCarForm()">➕ Добавить автомобиль</button>
+                <button class="action-btn" onclick="showAddClientForm()">➕ Новый клиент</button>
+                <button class="action-btn" onclick="showAddOrderForm()">➕ Новый заказ</button>
+            </div>
+            
+            <div class="recent-activity">
+                <h2>Последние заказы</h2>
+                <div class="activity-list">
+                    <div class="activity-item">
+                        <div class="activity-info">
+                            <div class="activity-title">Новый заказ #12347</div>
+                            <div class="activity-desc">Петров А. — BMW X5 (13.02-18.02)</div>
+                            <div class="activity-time">Сегодня, 10:30</div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-info">
+                            <div class="activity-title">Оплата заказа #12345</div>
+                            <div class="activity-desc">Иванов И. — 12 600₽</div>
+                            <div class="activity-time">Сегодня, 09:15</div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-info">
+                            <div class="activity-title">Возврат автомобиля</div>
+                            <div class="activity-desc">Сидоров В. — Kia Rio</div>
+                            <div class="activity-time">Вчера, 18:45</div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-item">
+                        <div class="activity-info">
+                            <div class="activity-title">Новый постоянный клиент</div>
+                            <div class="activity-desc">Смирнова Е. — получила скидку 10%</div>
+                            <div class="activity-time">Вчера, 14:20</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Автопарк -->
+        <div id="cars" class="tab-content">
+            <h1>Управление автопарком</h1>
+            
+            <div class="table-actions">
+                <button class="btn primary" onclick="showAddCarForm()">➕ Добавить автомобиль</button>
+                <div class="search-box">
+                    <input type="text" placeholder="Поиск по марке или модели..." oninput="filterTable(this, 'cars-table')">
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table id="cars-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Марка</th>
+                            <th>Модель</th>
+                            <th>Год</th>
+                            <th>Тип</th>
+                            <th>Пробег</th>
+                            <th>Стоимость/сутки</th>
+                            <th>Статус</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cars-list">
+                        <tr><td colspan="9">Загрузка автомобилей...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Клиенты -->
+        <div id="clients" class="tab-content">
+            <h1>Управление клиентами</h1>
+            
+            <div class="table-actions">
+                <button class="btn primary" onclick="showAddClientForm()">➕ Новый клиент</button>
+                <div class="search-box">
+                    <input type="text" placeholder="Поиск по ФИО или телефону..." oninput="filterTable(this, 'clients-table')">
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table id="clients-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>ФИО</th>
+                            <th>Телефон</th>
+                            <th>Email</th>
+                            <th>Статус</th>
+                            <th>Заказов</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clients-list">
+                        <tr><td colspan="7">Загрузка клиентов...</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Заказы -->
+        <div id="orders" class="tab-content">
+            <h1>Управление заказами</h1>
+            
+            <div class="table-actions">
+                <button class="btn primary" onclick="showAddOrderForm()">➕ Новый заказ</button>
+                <div class="search-box">
+                    <input type="text" placeholder="Поиск по номеру заказа..." oninput="filterTable(this, 'orders-table')">
+                </div>
+            </div>
+            
+            <div class="table-container">
+                <table id="orders-table">
+                    <thead>
+                        <tr>
+                            <th>№ Заказа</th>
+                            <th>Клиент</th>
+                            <th>Автомобиль</th>
+                            <th>Дата выдачи</th>
+                            <th>Дата возврата</th>
+                            <th>Стоимость</th>
+                            <th>Статус</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>#12346</td>
+                            <td>Сидоров В.П.</td>
+                            <td>Kia Rio</td>
+                            <td>01.03.2026</td>
+                            <td>05.03.2026</td>
+                            <td>8 800₽</td>
+                            <td><span class="status-badge active">Активен</span></td>
+                            <td>
+                                <button class="table-btn view">👁️</button>
+                                <button class="table-btn extend">🔄</button>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>#12345</td>
+                            <td>Иванов И.И.</td>
+                            <td>Toyota Camry</td>
+                            <td>15.02.2026</td>
+                            <td>20.02.2026</td>
+                            <td>12 600₽</td>
+                            <td><span class="status-badge paid">Оплачен</span></td>
+                            <td>
+                                <button class="table-btn view">👁️</button>
+                                <button class="table-btn return">🚗</button>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Настройки -->
+        <div id="settings" class="tab-content">
+            <h1>Настройки системы</h1>
+            
+            <div class="settings-grid">
+                <div class="settings-card">
+                    <h2>Тарифы по году выпуска</h2>
+                    <div class="setting-item">
+                        <label>2023 год и новее:</label>
+                        <input type="number" value="1.3" step="0.1">
+                    </div>
+                    <div class="setting-item">
+                        <label>2022 год:</label>
+                        <input type="number" value="1.2" step="0.1">
+                    </div>
+                    <div class="setting-item">
+                        <label>2021 год:</label>
+                        <input type="number" value="1.1" step="0.1">
+                    </div>
+                    <div class="setting-item">
+                        <label>2020 год и старше:</label>
+                        <input type="number" value="1.0" step="0.1">
+                    </div>
+                    <button class="btn save"> Сохранить тарифы</button>
+                </div>
+                
+                <div class="settings-card">
+                    <h2>Система скидок</h2>
+                    <div class="setting-item">
+                        <label>Скидка для постоянных клиентов:</label>
+                        <input type="number" value="10" min="0" max="100">%
+                    </div>
+                    <div class="setting-item">
+                        <label>Скидка за аренду от 7 дней:</label>
+                        <input type="number" value="5" min="0" max="100">%
+                    </div>
+                    <div class="setting-item">
+                        <label>Скидка за аренду от 14 дней:</label>
+                        <input type="number" value="10" min="0" max="100">%
+                    </div>
+                    <button class="btn save"> Сохранить скидки</button>
+                </div>
+                
+                <div class="settings-card">
+                    <h2>Штрафы</h2>
+                    <div class="setting-item">
+                        <label>Царапина (мелкая):</label>
+                        <input type="number" value="1000">₽
+                    </div>
+                    <div class="setting-item">
+                        <label>Царапина (средняя):</label>
+                        <input type="number" value="3000">₽
+                    </div>
+                    <div class="setting-item">
+                        <label>Вмятина:</label>
+                        <input type="number" value="5000">₽
+                    </div>
+                    <div class="setting-item">
+                        <label>Штраф за курение в салоне:</label>
+                        <input type="number" value="2000">₽
+                    </div>
+                    <button class="btn save"> Сохранить штрафы</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Отчеты -->
+        <div id="reports" class="tab-content">
+            <h1>Финансовые отчеты</h1>
+            
+            <div class="report-filters">
+                <div class="filter-group">
+                    <label>Период:</label>
+                    <select>
+                        <option>Сегодня</option>
+                        <option selected>Неделя</option>
+                        <option>Месяц</option>
+                        <option>Квартал</option>
+                        <option>Год</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>Тип отчета:</label>
+                    <select>
+                        <option>Финансовый</option>
+                        <option>По автомобилям</option>
+                        <option>По клиентам</option>
+                        <option>По штрафам</option>
+                    </select>
+                </div>
+                <button class="btn primary"> Сформировать</button>
+                <button class="btn"> Экспорт в Excel</button>
+            </div>
+            
+            <div class="report-summary">
+                <h2>Финансовый отчет за неделю (06.02 - 13.02.2026)</h2>
+                
+                <div class="summary-grid">
+                    <div class="summary-item">
+                        <div class="summary-label">Доход от аренды</div>
+                        <div class="summary-value positive">185 000₽</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Штрафы</div>
+                        <div class="summary-value positive">3 500₽</div>
+                    </div>
+                    <div class="summary-item">
+                        <div class="summary-label">Расходы на ТО</div>
+                        <div class="summary-value negative">-15 000₽</div>
+                    </div>
+                    <div class="summary-item total">
+                        <div class="summary-label">Чистая прибыль</div>
+                        <div class="summary-value">173 500₽</div>
+                    </div>
+                </div>
+                
+                <div class="report-chart">
+                    <h3>Динамика доходов</h3>
+                    <div class="chart-placeholder">
+                        График будет здесь...наверное
+                    </div>
+                </div>
+                
+                <div class="report-details">
+                    <h3>Детализация по автомобилям</h3>
+                    <div class="details-list">
+                        <div class="detail-row">
+                            <span>BMW X5</span>
+                            <span>50 000₽</span>
+                            <span>14 дней</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Toyota Camry</span>
+                            <span>42 000₽</span>
+                            <span>15 дней</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Kia Rio</span>
+                            <span>33 000₽</span>
+                            <span>15 дней</span>
+                        </div>
+                        <div class="detail-row">
+                            <span>Mercedes E-Class</span>
+                            <span>60 000₽</span>
+                            <span>15 дней</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-auth.js";
+        import { getFirestore, collection, query, where, getDocs, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyBvTUKyMmMbAeaPGjthVaIlrLiTQ6h1Q44",
+            authDomain: "glide-46a7a.firebaseapp.com",
+            projectId: "glide-46a7a",
+            storageBucket: "glide-46a7a.firebasestorage.app",
+            messagingSenderId: "134406737540",
+            appId: "1:134406737540:web:afd566595eed2c3fb8fcd1"
+        };
+
+        // Инициализация
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Переключение вкладок
+        document.querySelectorAll('.nav-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+                button.classList.add('active');
+                
+                document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+                document.getElementById(button.getAttribute('data-tab')).classList.add('active');
+                
+                // Загружаем данные при открытии вкладки
+                if (button.getAttribute('data-tab') === 'cars') {
+                    loadCars();
+                } else if (button.getAttribute('data-tab') === 'clients') {
+                    loadClients();
+                }
+            });
+        });
+
+        // Загрузка автомобилей
+        async function loadCars() {
+            try {
+                const snapshot = await getDocs(collection(db, 'cars'));
+                const tbody = document.getElementById('cars-list');
+                
+                if (snapshot.empty) {
+                    tbody.innerHTML = '<tr><td colspan="9">Автомобили не найдены</td></tr>';
+                    return;
+                }
+
+                let html = '';
+                snapshot.forEach(doc => {
+                    const d = doc.data();
+                    const statusMap = {'available': 'Доступен', 'rented': 'В аренде', 'maintenance': 'На ремонте'};
+                    const statusClass = {'available': 'available', 'rented': 'rented', 'maintenance': 'maintenance'};
+                    
+                    html += `
+                        <tr>
+                            <td>${doc.id.substring(0, 8)}...</td>
+                            <td>${d.brand || ''}</td>
+                            <td>${d.model || ''}</td>
+                            <td>${d.year || ''}</td>
+                            <td>${d.type || ''}</td>
+                            <td>${d.mileage ? d.mileage.toLocaleString() + ' км' : ''}</td>
+                            <td>${d.pricePerDay ? d.pricePerDay.toLocaleString() + '₽' : ''}</td>
+                            <td><span class="status-badge ${statusClass[d.status] || 'available'}">${statusMap[d.status] || 'Неизвестен'}</span></td>
+                            <td>
+                                <button class="table-btn edit">✏️</button>
+                                <button class="table-btn delete">🗑️</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+                
+            } catch (error) {
+                console.error('Ошибка загрузки авто:', error);
+                document.getElementById('cars-list').innerHTML = '<tr><td colspan="9">Ошибка загрузки</td></tr>';
+            }
+        }
+
+        // Загрузка клиентов
+        async function loadClients() {
+            try {
+                const q = query(collection(db, 'users'), where('role', '==', 'client'));
+                const snapshot = await getDocs(q);
+                const tbody = document.getElementById('clients-list');
+                
+                if (snapshot.empty) {
+                    tbody.innerHTML = '<tr><td colspan="7">Клиенты не найдены</td></tr>';
+                    return;
+                }
+
+                let html = '';
+                snapshot.forEach(doc => {
+                    const d = doc.data();
+                    const name = `${d.lastName || ''} ${d.firstName || ''}`.trim();
+                    html += `
+                        <tr>
+                            <td>${doc.id.substring(0, 8)}...</td>
+                            <td>${name}</td>
+                            <td>${d.phone || ''}</td>
+                            <td>${d.email || ''}</td>
+                            <td>${d.isActive ? 'Активен' : 'Заблокирован'}</td>
+                            <td>0</td>
+                            <td>
+                                <button class="table-btn view">👁️</button>
+                                <button class="table-btn edit">✏️</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                tbody.innerHTML = html;
+                
+            } catch (error) {
+                console.error('Ошибка загрузки клиентов:', error);
+                document.getElementById('clients-list').innerHTML = '<tr><td colspan="7">Ошибка загрузки</td></tr>';
+            }
+        }
+
+        // Проверка авторизации при загрузке страницы
+        onAuthStateChanged(auth, async (user) => {
+            if (!user) {
+                window.location.href = '../LoginPage/LoginPage.html';
+                return;
+            }
+
+            const userDoc = await getDoc(doc(db, 'users', user.uid));
+            if (!userDoc.exists() || userDoc.data().role !== 'admin') {
+                window.location.href = '../ProfilePage/ProfilePage.html';
+                return;
+            }
+            
+            // Загружаем клиентов для активной вкладки
+            if (document.querySelector('.nav-btn[data-tab="clients"]').classList.contains('active')) {
+                loadClients();
+            }
+        });
+
+        // Фильтрация таблиц
+        function filterTable(input, tableId) {
+            const filter = input.value.toLowerCase();
+            const rows = document.querySelectorAll(`#${tableId} tbody tr`);
+            rows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                row.style.display = text.includes(filter) ? '' : 'none';
+            });
+        }
+
+        // Демо функции
+        function showAddCarForm() { alert('Форма добавления авто'); }
+        function showAddClientForm() { alert('Форма добавления клиента'); }
+        function showAddOrderForm() { alert('Форма создания заказа'); }
+    </script>
+</body>
+</html>

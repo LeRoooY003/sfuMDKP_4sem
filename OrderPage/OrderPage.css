@@ -1,0 +1,589 @@
+/* Импорт шрифтов */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Unbounded:wght@400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background-color: #0f0f0f;
+    color: #e0e0e0;
+    line-height: 1.6;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* --- ГЛОБАЛЬНЫЙ ФОН --- */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* --- ШАПКА --- */
+header {
+    background-color: rgba(15, 15, 15, 0.95);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid #2a2a2a;
+    padding: 1.2rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 3rem;
+}
+
+
+.logo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+}
+
+.logo-subtitle {
+    font-family: 'Manrope', sans-serif;
+    font-size: 0.7rem;
+    color: #666;
+    letter-spacing: 0.15em;
+    margin-top: 2px;
+}
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 2.5rem;
+}
+
+nav ul li a {
+    color: #a0a0a0;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav ul li a:hover {
+    color: #ffffff;
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.logout-btn {
+    color: #ffffff;
+    text-decoration: none;
+    padding: 0.6rem 1.2rem;
+    background-color: transparent;
+    border: 1px solid #888888;
+    border-radius: 8px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #838383;
+}
+
+/* --- ОСНОВНОЙ КОНТЕНТ --- */
+main {
+    max-width: 1000px;
+    margin: 3rem auto;
+    padding: 0 2rem;
+}
+
+.order-container {
+    background-color: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 24px;
+    padding: 3rem;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+}
+
+.order-container h1 {
+    font-family: 'Unbounded', sans-serif;
+    color: #ffffff;
+    margin-bottom: 2.5rem;
+    text-align: center;
+    font-size: 2rem;
+    letter-spacing: -0.02em;
+}
+
+/* Шаги оформления */
+.order-steps {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 3rem;
+    position: relative;
+}
+
+/* Линия прогресса */
+.order-steps::before {
+    content: '';
+    position: absolute;
+    top: 20px; /* По центру кружка/кнопки */
+    left: 0;
+    right: 0;
+    height: 2px;
+    background-color: #333;
+    z-index: 0;
+}
+
+.step {
+    background-color: #1a1a1a;
+    padding: 0.5rem 1.5rem;
+    border-radius: 50px;
+    font-family: 'Unbounded', sans-serif;
+    font-weight: 600;
+    font-size: 0.85rem;
+    position: relative;
+    z-index: 1;
+    color: #666;
+    border: 1px solid #333;
+    transition: all 0.3s;
+    text-transform: uppercase;
+}
+
+.step.active {
+    background-color: #ffffff;
+    color: #000000;
+    border-color: #ffffff;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.step.completed {
+    background-color: #2a2a2a;
+    color: #ffffff;
+    border-color: #444;
+}
+
+/* Контент шагов */
+.step-content {
+    display: none;
+}
+
+.step-content.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.step-content h2 {
+    font-family: 'Unbounded', sans-serif;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+}
+
+/* Выбор автомобиля */
+.car-selection {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.car-option {
+    background-color: #222;
+    border: 1px solid #333;
+    border-radius: 16px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.car-option:hover {
+    border-color: #666;
+    transform: translateY(-5px);
+    background-color: #252525;
+}
+
+.car-option.selected {
+    border-color: #ffffff;
+    background-color: #2a2a2a;
+    box-shadow: 0 0 0 1px #ffffff;
+}
+
+.car-icon {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+    filter: grayscale(100%);
+    transition: filter 0.3s;
+}
+
+.car-option.selected .car-icon {
+    filter: grayscale(0%);
+}
+
+.car-details h3 {
+    font-family: 'Unbounded', sans-serif;
+    color: #fff;
+    margin-bottom: 0.5rem;
+    font-size: 1.2rem;
+}
+
+.car-details p {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.car-price {
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.3rem;
+    font-family: 'Unbounded', sans-serif;
+}
+
+/* Форма */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.6rem;
+    color: #a0a0a0;
+    font-weight: 500;
+    font-size: 0.9rem;
+}
+
+.form-group input, .form-group select {
+    width: 100%;
+    padding: 1.1rem 1.2rem;
+    background-color: #222;
+    border: 1px solid #333;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: 'Manrope', sans-serif;
+    color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.form-group input:focus, .form-group select:focus {
+    outline: none;
+    border-color: #ffffff;
+    background-color: #2a2a2a;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.selected-car-display {
+    background-color: #222;
+    padding: 1.2rem;
+    border-radius: 10px;
+    border: 1px solid #333;
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Расчёт стоимости */
+.price-calculation {
+    background-color: #222;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 2rem;
+    border: 1px solid #333;
+}
+
+.price-calculation h3 {
+    font-family: 'Unbounded', sans-serif;
+    color: #fff;
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+}
+
+.calc-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #333;
+    color: #ccc;
+}
+
+.calc-row:last-child {
+    border-bottom: none;
+}
+
+.calc-row.total {
+    font-size: 1.4rem;
+    padding-top: 1.2rem;
+    margin-top: 0.5rem;
+    border-top: 1px solid #444;
+    color: #fff;
+    font-weight: 700;
+    font-family: 'Unbounded', sans-serif;
+}
+
+/* Итоговая информация */
+.order-summary {
+    background-color: #222;
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid #333;
+}
+
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.8rem 0;
+    border-bottom: 1px solid #333;
+    color: #ccc;
+}
+
+.summary-item:last-child {
+    border-bottom: none;
+    font-weight: bold;
+    color: #ffffff;
+    font-size: 1.3rem;
+    font-family: 'Unbounded', sans-serif;
+    padding-top: 1rem;
+}
+
+/* Соглашение */
+.agreement {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    background-color: #222;
+    border-radius: 10px;
+    border: 1px solid #333;
+}
+
+.checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    color: #ccc;
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.checkbox input {
+    width: 18px;
+    height: 18px;
+    margin-top: 2px;
+    accent-color: #ffffff;
+    cursor: pointer;
+}
+
+.checkbox a {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+/* Кнопки навигации */
+.step-buttons {
+    display: flex;
+    justify-content: space-between;
+    gap: 1.5rem;
+    margin-top: 2.5rem;
+}
+
+.prev-btn, .next-btn, .confirm-btn {
+    padding: 1rem 2rem;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Unbounded', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.01em;
+}
+
+.prev-btn {
+    background-color: transparent;
+    color: #888;
+    border: 1px solid #333;
+}
+
+.prev-btn:hover {
+    border-color: #fff;
+    color: #fff;
+}
+
+.next-btn {
+    background-color: #ffffff;
+    color: #000000;
+}
+
+.next-btn:hover {
+    background-color: #e0e0e0;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+}
+
+.confirm-btn {
+    background-color: #ffffff;
+    color: #000000;
+    width: 100%;
+}
+
+.confirm-btn:hover {
+    background-color: #e0e0e0;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 20px rgba(255, 255, 255, 0.2);
+}
+
+/* Футер */
+footer {
+    background-color: #0a0a0a;
+    color: #555;
+    text-align: center;
+    padding: 3rem;
+    margin-top: 4rem;
+    border-top: 1px solid #1f1f1f;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    nav { padding: 0 1.5rem; flex-direction: column; gap: 1rem; }
+    main { padding: 0 1.5rem; }
+    .order-container { padding: 1.5rem; }
+    
+    .order-steps { flex-direction: column; gap: 1rem; }
+    .order-steps::before { display: none; }
+    
+    .form-row { grid-template-columns: 1fr; }
+    
+    .step-buttons { flex-direction: column-reverse; }
+    .prev-btn, .next-btn, .confirm-btn { width: 100%; text-align: center; }
+}
+
+.dropdown {
+  position: relative;
+}
+
+.dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: #1f1f1f;
+  color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  min-width: 180px;
+  z-index: 1000;
+}
+
+.dropdown-menu a {
+  display: block;
+  padding: 12px 20px;
+  color: #1f2937;
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1rem;
+  transition: all 0.2s ease;
+}
+
+.dropdown-menu a:hover {
+  background: #1f1f1f;
+  color: #ffffff;
+  transform: translateX(4px);
+}
+
+/* Показывать меню при наведении */
+.dropdown:hover .dropdown-menu {
+  display: block;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.login-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.login-btn {
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+    font-family: 'Unbounded', sans-serif;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+
+.register-link {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid #444444;
+}
+
+.register-link:hover {
+    border-color: #ffffff;
+    color: #ffffff;
+    background-color: transparent;
+    transform: translateY(-1px);
+}
+
+.admin-btn {
+    background-color: #2a2a2a;
+    color: #ffffff;
+    border: 1px solid #333333;
+    text-decoration: none;
+}
+
+.admin-btn:hover {
+    background-color: #333333;
+    transform: translateY(-1px);
+}

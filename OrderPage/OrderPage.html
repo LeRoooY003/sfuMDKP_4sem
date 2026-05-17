@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление заказа | Автопрокат</title>
+    <link rel="stylesheet" href="OrderPage.css">
+</head>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyBvTUKyMmMbAeaPGjthVaIlrLiTQ6h1Q44",
+    authDomain: "glide-46a7a.firebaseapp.com",
+    projectId: "glide-46a7a",
+    storageBucket: "glide-46a7a.firebasestorage.app",
+    messagingSenderId: "134406737540",
+    appId: "1:134406737540:web:afd566595eed2c3fb8fcd1",
+    measurementId: "G-ZGY7N1SPZB"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+
+<body>
+    <!-- Шапка -->
+    <header>
+        <nav>
+            <a href="../GlidePanel/GlidePanel.html" class="logo">
+                GLIDE
+                <span class="logo-subtitle">автопрокат</span>
+            </a>
+            <ul>
+                <li><a href="../GlidePanel/GlidePanel.html">Главная</a></li>
+                <li><a href="../GlidePanel/GlidePanel.html#catalog">Автомобили</a></li>
+                <li class="dropdown">
+                    <a href="#">Услуги</a>
+                    <div class="dropdown-menu">
+                        <a href="OrderPage.html">Арендовать</a>
+                    </div>
+                </li>
+                <li><a href="../GlidePanel/GlidePanel.html">Контакты</a></li>
+            </ul>
+            <div class="login-buttons">
+                <a href="../LoginPage/LoginPage.html" class="login-btn register-link">Войти</a>
+                <a href="../RegisterPage/RegisterPage.html" class="login-btn register-link">Регистрация</a>
+                <a href="../ProfilePage/ProfilePage.html" class="login-btn admin-btn">Личный кабинет</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <div class="order-container">
+            <h1>Оформление заказа</h1>
+
+            <div class="order-steps">
+                <div class="step active">1. Выбор авто</div>
+                <div class="step">2. Параметры аренды</div>
+                <div class="step">3. Подтверждение</div>
+            </div>
+
+            <form id="order-form">
+                <!-- Шаг 1: Выбор автомобиля -->
+                <div id="step1" class="step-content active">
+                    <h2>Выберите автомобиль</h2>
+                    
+                    <div class="car-selection">
+                        <div class="car-option" onclick="selectCar(this)" data-price="3500" data-year="2021" data-name="BMW X5">
+                            <div class="car-icon">🚙</div>
+                            <div class="car-details">
+                                <h3>BMW X5</h3>
+                                <p>Внедорожник | 2021 г. | Пробег: 30 000 км</p>
+                                <p class="car-price">3500₽/сутки</p>
+                            </div>
+                        </div>
+
+                        <div class="car-option" onclick="selectCar(this)" data-price="2800" data-year="2020" data-name="Toyota Camry">
+                            <div class="car-icon">🚗</div>
+                            <div class="car-details">
+                                <h3>Toyota Camry</h3>
+                                <p>Седан | 2020 г. | Пробег: 45 000 км</p>
+                                <p class="car-price">2800₽/сутки</p>
+                            </div>
+                        </div>
+
+                        <div class="car-option" onclick="selectCar(this)" data-price="2200" data-year="2022" data-name="Kia Rio">
+                            <div class="car-icon">🚗</div>
+                            <div class="car-details">
+                                <h3>Kia Rio</h3>
+                                <p>Седан | 2022 г. | Пробег: 25 000 км</p>
+                                <p class="car-price">2200₽/сутки</p>
+                            </div>
+                        </div>
+
+                        <div class="car-option" onclick="selectCar(this)" data-price="4000" data-year="2021" data-name="Mercedes E-Class">
+                            <div class="car-icon">🚗</div>
+                            <div class="car-details">
+                                <h3>Mercedes E-Class</h3>
+                                <p>Седан | 2021 г. | Пробег: 35 000 км</p>
+                                <p class="car-price">4000₽/сутки</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="step-buttons">
+                        <button type="button" class="next-btn" onclick="nextStep()">Далее →</button>
+                    </div>
+                </div>
+
+                <!-- Шаг 2: Параметры аренды -->
+                <div id="step2" class="step-content">
+                    <h2>Параметры аренды</h2>
+                    
+                    <div class="form-group">
+                        <label>Выбранный автомобиль:</label>
+                        <div id="selected-car" class="selected-car-display">
+                            Не выбран
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="pickup-date">Дата выдачи *</label>
+                            <input type="date" id="pickup-date" required onchange="calculatePrice()">
+                        </div>
+                        <div class="form-group">
+                            <label for="return-date">Дата возврата *</label>
+                            <input type="date" id="return-date" required onchange="calculatePrice()">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="pickup-time">Время выдачи</label>
+                        <input type="time" id="pickup-time" value="10:00" onchange="calculatePrice()">
+                    </div>
+
+                    <div class="price-calculation">
+                        <h3>Расчёт стоимости</h3>
+                        <div class="calc-row">
+                            <span>Стоимость в сутки:</span>
+                            <span id="price-per-day">0₽</span>
+                        </div>
+                        <div class="calc-row">
+                            <span>Количество дней:</span>
+                            <span id="days-count">0 дней</span>
+                        </div>
+                        <div class="calc-row">
+                            <span>Год выпуска (коэффициент):</span>
+                            <span id="year-coef">1.0</span>
+                        </div>
+                        <div class="calc-row discount">
+                            <span>Скидка постоянного клиента:</span>
+                            <span id="discount">-10%</span>
+                        </div>
+                        <div class="calc-row total">
+                            <span><strong>Итого к оплате:</strong></span>
+                            <span id="total-price"><strong>0₽</strong></span>
+                        </div>
+                    </div>
+
+                    <div class="step-buttons">
+                        <button type="button" class="prev-btn" onclick="prevStep()">← Назад</button>
+                        <button type="button" class="next-btn" onclick="nextStep()">Далее →</button>
+                    </div>
+                </div>
+
+                <!-- Шаг 3: Подтверждение -->
+                <div id="step3" class="step-content">
+                    <h2>Подтверждение заказа</h2>
+                    
+                    <div class="order-summary">
+                        <h3>Итоговая информация</h3>
+                        
+                        <div class="summary-item">
+                            <span>Клиент:</span>
+                            <span>Иванов Иван Иванович</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Автомобиль:</span>
+                            <span id="summary-car">—</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Дата выдачи:</span>
+                            <span id="summary-pickup">—</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Дата возврата:</span>
+                            <span id="summary-return">—</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Стоимость аренды:</span>
+                            <span id="summary-price">0₽</span>
+                        </div>
+                    </div>
+
+                    <div class="agreement">
+                        <label class="checkbox">
+                            <input type="checkbox" id="confirm-agreement" required>
+                            <span>Я подтверждаю правильность введённых данных и принимаю <a href="#">условия договора</a></span>
+                        </label>
+                    </div>
+
+                    <div class="step-buttons">
+                        <button type="button" class="prev-btn" onclick="prevStep()">← Назад</button>
+                        <button type="submit" class="confirm-btn">Оформить заказ</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 GLIDE. Все права защищены.</p>
+    </footer>
+
+    <script>
+        let currentStep = 1;
+        let selectedCar = null;
+
+        // Выбор автомобиля
+        function selectCar(element) {
+            // Снимаем выделение со всех
+            document.querySelectorAll('.car-option').forEach(car => {
+                car.classList.remove('selected');
+            });
+            
+            // Добавляем выделение к выбранному
+            element.classList.add('selected');
+            
+            // Сохраняем выбранный автомобиль
+            selectedCar = {
+                name: element.getAttribute('data-name'),
+                price: parseInt(element.getAttribute('data-price')),
+                year: parseInt(element.getAttribute('data-year'))
+            };
+        }
+
+        // Переключение шагов
+        function nextStep() {
+            if (currentStep === 1 && !selectedCar) {
+                alert('Пожалуйста, выберите автомобиль!');
+                return;
+            }
+            
+            document.getElementById('step' + currentStep).classList.remove('active');
+            currentStep++;
+            document.getElementById('step' + currentStep).classList.add('active');
+            
+            // Обновляем выбранный автомобиль на шаге 2
+            if (currentStep === 2 && selectedCar) {
+                document.getElementById('selected-car').textContent = selectedCar.name;
+                document.getElementById('price-per-day').textContent = selectedCar.price + '₽';
+                calculatePrice();
+            }
+        }
+
+        function prevStep() {
+            document.getElementById('step' + currentStep).classList.remove('active');
+            currentStep--;
+            document.getElementById('step' + currentStep).classList.add('active');
+        }
+
+        // Расчёт стоимости
+        function calculatePrice() {
+            if (!selectedCar) return;
+            
+            const pickupDate = document.getElementById('pickup-date').value;
+            const returnDate = document.getElementById('return-date').value;
+            
+            if (!pickupDate || !returnDate) return;
+            
+            // Вычисляем количество дней
+            const start = new Date(pickupDate);
+            const end = new Date(returnDate);
+            const diffTime = Math.abs(end - start);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+            
+            document.getElementById('days-count').textContent = diffDays + ' дней';
+            
+            // Коэффициент за год выпуска
+            let yearCoef = 1.0;
+            if (selectedCar.year >= 2022) yearCoef = 1.2;
+            else if (selectedCar.year === 2021) yearCoef = 1.1;
+            else if (selectedCar.year === 2020) yearCoef = 1.0;
+            else yearCoef = 0.9;
+            
+            document.getElementById('year-coef').textContent = yearCoef.toFixed(1);
+            
+            // Базовая стоимость
+            const basePrice = selectedCar.price * diffDays * yearCoef;
+            
+            // Скидка 10% для постоянного клиента
+            const discount = 0.10;
+            const discountAmount = basePrice * discount;
+            const totalPrice = basePrice - discountAmount;
+            
+            document.getElementById('total-price').textContent = Math.round(totalPrice) + '₽';
+        }
+
+        // Обработка отправки формы
+        document.getElementById('order-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            if (!document.getElementById('confirm-agreement').checked) {
+                alert('Пожалуйста, примите условия договора!');
+                return;
+            }
+            
+            // Заполняем итоговую информацию
+            const pickupDate = document.getElementById('pickup-date').value;
+            const returnDate = document.getElementById('return-date').value;
+            const totalPrice = document.getElementById('total-price').textContent;
+            
+            document.getElementById('summary-car').textContent = selectedCar.name;
+            document.getElementById('summary-pickup').textContent = formatDate(pickupDate) + ' ' + document.getElementById('pickup-time').value;
+            document.getElementById('summary-return').textContent = formatDate(returnDate);
+            document.getElementById('summary-price').textContent = totalPrice;
+            
+            // Показываем сообщение об успехе
+            alert(`Заказ успешно оформлен!\nНомер заказа: #12345`);
+            
+            // Можно перенаправить в личный кабинет
+            window.location.href = '../ProfilePage/ProfilePage.html';
+        });
+
+        // Форматирование даты
+        function formatDate(dateString) {
+            const date = new Date(dateString);
+            const day = String(date.getDate()).padStart(2, '0');
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const year = date.getFullYear();
+            return `${day}.${month}.${year}`;
+        }
+    </script>
+</body>
+</html>

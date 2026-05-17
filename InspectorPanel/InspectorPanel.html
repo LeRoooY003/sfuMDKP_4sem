@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Панель инспектора | Автопрокат</title>
+    <link rel="stylesheet" href="InspectorPanel.css">
+</head>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyBvTUKyMmMbAeaPGjthVaIlrLiTQ6h1Q44",
+    authDomain: "glide-46a7a.firebaseapp.com",
+    projectId: "glide-46a7a",
+    storageBucket: "glide-46a7a.firebasestorage.app",
+    messagingSenderId: "134406737540",
+    appId: "1:134406737540:web:afd566595eed2c3fb8fcd1",
+    measurementId: "G-ZGY7N1SPZB"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="logo"> GLIDE — Панель инспектора</div>
+            <div class="user-info">
+                <div>Инспектор: Сидоров В.П.</div>
+                <div>Дата: 13.02.2026</div>
+            </div>
+        </header>
+
+        <div class="dashboard">
+            <!-- Левая колонка: Информация о возврате -->
+            <div class="card">
+                <h2 class="card-title">Информация о возврате</h2>
+                
+                <div class="form-group">
+                    <label>Номер заказа</label>
+                    <input type="text" class="form-control" value="#12345">
+                </div>
+                
+                <div class="form-group">
+                    <label>Клиент</label>
+                    <input type="text" class="form-control" value="Иванов Иван Иванович">
+                </div>
+                
+                <div class="form-group">
+                    <label>Автомобиль</label>
+                    <input type="text" class="form-control" value="Toyota Camry 2020 (№А123ВС77)">
+                </div>
+                
+                <div class="form-group">
+                    <label>Дата выдачи / возврата</label>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <input type="date" class="form-control" value="2026-02-08">
+                        <input type="date" class="form-control" value="2026-02-13">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Фактический пробег</label>
+                    <input type="text" class="form-control" value="45 350 км">
+                </div>
+                
+                <div class="form-group">
+                    <label>Уровень топлива</label>
+                    <select class="form-control">
+                        <option>Полный бак (100%)</option>
+                        <option>3/4 бака (75%)</option>
+                        <option selected>Половина бака (50%)</option>
+                        <option>1/4 бака (25%)</option>
+                        <option>Пустой бак (0%)</option>
+                    </select>
+                </div>
+                
+                <button class="btn btn-block">Найти заказ</button>
+            </div>
+
+            <!-- Правая колонка: Фиксация повреждений -->
+            <div class="card">
+                <h2 class="card-title">Фиксация повреждений</h2>
+                
+                <div class="photo-section">
+                    <label>Фотографии дефектов</label>
+                    <div class="photo-grid">
+                        <div class="photo-placeholder">
+                            <span>📷</span>
+                            <p>Сфотографировать</p>
+                        </div>
+                        <div class="photo-placeholder">
+                            <span>📷</span>
+                            <p>Сфотографировать</p>
+                        </div>
+                        <div class="photo-placeholder">
+                            <span>📷</span>
+                            <p>Сфотографировать</p>
+                        </div>
+                        <div class="photo-placeholder">
+                            <span>📷</span>
+                            <p>Сфотографировать</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Список повреждений</label>
+                    <div class="damage-list">
+                        <div class="damage-item">
+                            <span>Царапина на капоте (15 см)</span>
+                            <span>1 000 ₽</span>
+                        </div>
+                        <div class="damage-item">
+                            <span>Вмятина на правой двери</span>
+                            <span>2 000 ₽</span>
+                        </div>
+                        <div class="damage-item">
+                            <span>Пятно на сиденье водителя</span>
+                            <span>1 500 ₽</span>
+                        </div>
+                    </div>
+                    <button class="btn-secondary btn-block" style="margin-top: 10px;">+ Добавить повреждение</button>
+                </div>
+                
+                <div class="price-calc">
+                    <div class="price-row">
+                        <span>Штраф за повреждения:</span>
+                        <span>4 500 ₽</span>
+                    </div>
+                    <div class="price-row">
+                        <span>Штраф за топливо:</span>
+                        <span>800 ₽</span>
+                    </div>
+                    <div class="price-row">
+                        <span><strong>Итого штраф:</strong></span>
+                        <span><strong>5 300 ₽</strong></span>
+                    </div>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn btn-block">Сформировать акт осмотра</button>
+                    <button class="btn-secondary btn-block">Подтвердить возврат</button>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            © 2026 GLIDE. Панель инспектора. v1.0
+        </footer>
+    </div>
+</body>
+</html>

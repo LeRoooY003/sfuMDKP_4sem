@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GLIDE - автопрокат</title>
+    <link rel="stylesheet" href="GlidePanel.css">
+</head>
+
+<script type="module">
+  // Import the functions you need from the SDKs you need
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-analytics.js";
+  // TODO: Add SDKs for Firebase products that you want to use
+  // https://firebase.google.com/docs/web/setup#available-libraries
+
+  // Your web app's Firebase configuration
+  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  const firebaseConfig = {
+    apiKey: "AIzaSyBvTUKyMmMbAeaPGjthVaIlrLiTQ6h1Q44",
+    authDomain: "glide-46a7a.firebaseapp.com",
+    projectId: "glide-46a7a",
+    storageBucket: "glide-46a7a.firebasestorage.app",
+    messagingSenderId: "134406737540",
+    appId: "1:134406737540:web:afd566595eed2c3fb8fcd1",
+    measurementId: "G-ZGY7N1SPZB"
+  };
+
+  // Initialize Firebase
+  const app = initializeApp(firebaseConfig);
+  const analytics = getAnalytics(app);
+</script>
+
+<body>
+    <!-- Шапка будет загружена сюда -->
+    <header id="main-header"></header>
+
+    <!-- Главный контент -->
+    <main>
+        <!-- Герой-секция -->
+        <section class="hero">
+            <h1>ДОБРО ПОЖАЛОВАТЬ В GLIDE</h1>
+            <p>Один из луших автопрокатов вашего города</p>
+        </section>
+
+        <!-- Поиск -->
+        <section class="search-section">
+            <h2>Найдите автомобиль</h2>
+            <form class="search-form">
+                <input type="date" placeholder="Дата выдачи">
+                <input type="date" placeholder="Дата возврата">
+                <select>
+                    <option>Все марки</option>
+                    <option>BMW</option>
+                    <option>Toyota</option>
+                    <option>Kia</option>
+                    <option>Mercedes</option>
+                </select>
+                <button type="submit" class="search-btn">Найти</button>
+            </form>
+        </section>
+
+        <!-- Популярные автомобили -->
+        <h2 id="catalog" class="section-title">КАТАЛОГ</h2>
+        <div class="cars-grid">
+            <!-- Карточка 1 -->
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="../img/gen384_1609849.jpg" alt="BMW X5">
+                </div>
+                <div class="car-info">
+                    <h3>BMW X5</h3>
+                    <p>Тип: Внедорожник | Год: 2021</p>
+                    <p class="car-price">3500₽/сутки</p>
+                    <button class="rent-btn">Арендовать</button>
+                </div>
+            </div>
+
+            <!-- Карточка 2 -->
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="../img/big_1542079.jpg" alt="Toyota Camry">
+                </div>
+                <div class="car-info">
+                    <h3>Toyota Camry</h3>
+                    <p>Тип: Седан | Год: 2020</p>
+                    <p class="car-price">2800₽/сутки</p>
+                    <button class="rent-btn">Арендовать</button>
+                </div>
+            </div>
+
+            <!-- Карточка 3 -->
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="../img/Kia_23443_low.jpg" alt="Kia Rio">
+                </div>
+                <div class="car-info">
+                    <h3>Kia Rio</h3>
+                    <p>Тип: Седан | Год: 2022</p>
+                    <p class="car-price">2200₽/сутки</p>
+                    <button class="rent-btn">Арендовать</button>
+                </div>
+            </div>
+
+            <!-- Карточка 4 -->
+            <div class="car-card">
+                <div class="car-image">
+                    <img src="../img/6224-705-0.jpg" alt="Kia Rio">
+                </div>
+                <div class="car-info">
+                    <h3>Mercedes E-Class</h3>
+                    <p>Тип: Седан | Год: 2021</p>
+                    <p class="car-price">4000₽/сутки</p>
+                    <button class="rent-btn">Арендовать</button>
+                </div>
+            </div>
+        </div>
+
+        <section id="info" class="advantages">
+            <h2>КОНТАКТЫ</h2>
+            <div class="adv-list">
+                <div class="adv-item">
+                    <strong>Telegram</strong>
+                </div>
+                <div class="adv-item">
+                    <strong>ВКонтакте</strong>
+                </div>
+                <div class="adv-item">
+                    <strong>Почта</strong>
+                </div>
+                <div class="adv-item">
+                    <strong>Адрес</strong>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer>
+        <p>&copy; 2026 GLIDE. Все права защищены.</p>
+    </footer>
+
+    <!-- Подключение шапки -->
+    <script>
+        fetch('../Head/head.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('main-header').innerHTML = data;
+            });
+    </script>
+</body>
+</html>

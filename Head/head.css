@@ -1,0 +1,193 @@
+/* === УНИВЕРСАЛЬНАЯ ШАПКА GLIDE === */
+header {
+    background-color: rgba(15, 15, 15, 0.85);
+    backdrop-filter: blur(12px);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    border-bottom: 1px solid #2a2a2a;
+    padding: 1.2rem 0;
+    width: 100%;
+}
+
+.logo {
+    display: flex;
+    flex-direction: column;
+    font-size: 1.8rem; 
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    line-height: 1; 
+}
+
+.logo-subtitle {
+    font-family: 'Manrope', sans-serif; 
+    font-size: 0.7rem; 
+    font-weight: 400;
+    color: #666; 
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    margin-top: 2px; 
+    opacity: 0.8;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 1600px;
+    margin: 0 auto;
+    padding: 0 3rem;
+}
+
+nav ul {
+    display: flex;
+    list-style: none;
+    gap: 3rem;
+}
+
+nav ul li a {
+    color: #a0a0a0;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+    position: relative;
+    font-family: 'Manrope', sans-serif;
+}
+
+nav ul li a:hover {
+    color: #ffffff;
+}
+
+nav ul li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #ffffff;
+    transition: width 0.3s ease;
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* --- КНОПКИ ВХОДА/РЕГИСТРАЦИИ --- */
+.login-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+.login-btn {
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+    font-family: 'Unbounded', sans-serif;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Стили для ссылок */
+.register-link {
+    background-color: transparent;
+    color: #ffffff;
+    border: 1px solid #444444;
+}
+
+.register-link:hover {
+    border-color: #ffffff;
+    color: #ffffff;
+    background-color: transparent;
+    transform: translateY(-1px);
+}
+
+.admin-btn {
+    background-color: #2a2a2a;
+    color: #ffffff;
+    border: 1px solid #333333;
+    text-decoration: none;
+}
+
+.admin-btn:hover {
+    background-color: #333333;
+    transform: translateY(-1px);
+}
+
+/* --- ВЫПАДАЮЩЕЕ МЕНЮ --- */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    min-width: 180px;
+    z-index: 1000;
+    margin-top: 8px;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 12px 20px;
+    color: #a0a0a0;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-family: 'Manrope', sans-serif;
+    transition: all 0.2s ease;
+    border-radius: 6px;
+}
+
+.dropdown-menu a:hover {
+    background: #252525;
+    color: #ffffff;
+    transform: translateX(4px);
+}
+
+.dropdown:hover .dropdown-menu {
+    display: block;
+    animation: fadeInDropdown 0.2s ease;
+}
+
+@keyframes fadeInDropdown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* === АДАПТИВНОСТЬ ДЛЯ ШАПКИ === */
+@media (max-width: 768px) {
+    nav {
+        padding: 0 1.5rem;
+        flex-direction: column;
+        gap: 1rem;
+    }
+    
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 1.5rem;
+    }
+    
+    .login-buttons {
+        width: 100%;
+        justify-content: center;
+    }
+}

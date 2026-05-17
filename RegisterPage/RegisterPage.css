@@ -1,0 +1,332 @@
+/* Импорт шрифтов: Unbounded (заголовки) и Manrope (текст) */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Unbounded:wght@400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background-color: #0f0f0f;
+    color: #e0e0e0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* --- ГЛОБАЛЬНЫЙ ФОН (Как на главной) --- */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    pointer-events: none;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    top: -20%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80vw;
+    height: 80vh;
+    background: radial-gradient(circle, rgba(255,255,255,0.03) 0%, rgba(0,0,0,0) 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Контейнер формы - ТЕПЕРЬ ОЧЕНЬ ШИРОКИЙ */
+.register-container {
+    width: 100%;
+    max-width: 1400px; /* Было 600, стало 950 - почти на весь экран */
+    display: flex;
+    flex-direction: column;
+}
+
+/* Карточка регистрации */
+.register-card {
+    background-color: #1a1a1a;
+    border-radius: 24px; /* Чуть более скругленные углы для большой карточки */
+    padding: 4rem; /* Больше воздуха внутри */
+    border: 1px solid #2a2a2a;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+    width: 100%;
+    overflow-y: auto;
+    max-height: 90vh;
+    scroll-behavior: smooth;
+}
+
+/* Логотип в форме */
+.logo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: #ffffff;
+    text-decoration: none;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    text-align: center;
+    display: block;
+    margin-bottom: 0.5rem;
+    line-height: 1;
+}
+
+.logo-subtitle {
+    font-family: 'Manrope', sans-serif; 
+    font-size: 0.75rem; 
+    font-weight: 400;
+    color: #ffffff; 
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-top: 4px;
+    opacity: 0.6;
+    text-align: center;
+    display: block;
+    margin-bottom: 2.5rem;
+}
+
+h1 {
+    font-family: 'Unbounded', sans-serif;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    letter-spacing: -0.02em;
+}
+
+.subtitle {
+    color: #888888;
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+    text-align: center;
+    font-weight: 300;
+}
+
+/* Секции формы */
+.form-section {
+    margin-bottom: 2.5rem;
+    /* Добавим легкую визуальную границу между секциями для структуры на широком экране */
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #222;
+}
+
+.form-section:last-of-type {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.form-section h2 {
+    font-family: 'Unbounded', sans-serif;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    opacity: 0.9;
+}
+
+/* Группы полей */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.6rem;
+    color: #a0a0a0;
+    font-weight: 500;
+    font-size: 1.2rem;
+    font-family: 'Manrope', sans-serif;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 1.1rem 1.4rem; /* Поля чуть выше и просторнее */
+    border: 1px solid #333333;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-family: 'Manrope', sans-serif;
+    background-color: #222222;
+    transition: all 0.3s ease;
+    color: #ffffff;
+}
+
+.form-group input::placeholder {
+    color: #555555;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #ffffff;
+    background-color: #2a2a2a;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.1);
+}
+
+/* Строка с несколькими полями - АДАПТИВНАЯ СЕТКА */
+.form-row {
+    display: grid;
+    /* Для широкого экрана: если есть место, делай 3 колонки, иначе 2 или 1 */
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+    gap: 1.5rem;
+}
+
+/* Специальный класс для строки из двух полей (например, пароли), чтобы они были шире */
+.form-row-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+/* Соглашение */
+.agreement {
+    margin: 2.5rem 0;
+    padding: 1.5rem;
+    background-color: #222; /* Выделим блок соглашения фоном */
+    border-radius: 12px;
+    border: 1px solid #333;
+}
+
+.checkbox {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    color: #ccc;
+    cursor: pointer;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+.checkbox input {
+    width: 20px;
+    height: 20px;
+    margin-top: 2px;
+    accent-color: #ffffff;
+    cursor: pointer;
+    background-color: #333;
+    border: 1px solid #555;
+}
+
+.checkbox a {
+    color: #ffffff;
+    text-decoration: underline;
+    font-weight: 600;
+    transition: opacity 0.2s;
+}
+
+.checkbox a:hover {
+    opacity: 0.8;
+}
+
+/* Кнопка регистрации */
+.register-btn {
+    width: 100%;
+    padding: 1.4rem;
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.1rem;
+    font-weight: 700;
+    font-family: 'Unbounded', sans-serif;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.01em;
+}
+
+.register-btn:hover {
+    background-color: #e0e0e0;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 30px rgba(255, 255, 255, 0.15);
+}
+
+.register-btn:active {
+    transform: translateY(0);
+}
+
+/* Ссылка на вход */
+.login-link {
+    text-align: center;
+    font-size: 1rem;
+    color: #888888;
+    font-family: 'Manrope', sans-serif;
+}
+
+.login-link a {
+    color: #ffffff;
+    text-decoration: none;
+    font-weight: 600;
+    margin-left: 5px;
+    transition: opacity 0.2s;
+    border-bottom: 1px solid transparent;
+}
+
+.login-link a:hover {
+    border-bottom-color: #ffffff;
+}
+
+/* Футер вне карточки */
+.register-footer {
+    text-align: center;
+    color: #555555;
+    margin-top: 2rem;
+    font-size: 0.85rem;
+    font-family: 'Manrope', sans-serif;
+}
+
+/* Адаптивность */
+@media (max-width: 768px) {
+    .register-card {
+        padding: 2rem 1.5rem;
+        border-radius: 16px;
+    }
+    
+    /* На мобильных все в одну колонку */
+    .form-row, .form-row-two {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+    
+    h1 {
+        font-size: 1.8rem;
+    }
+    
+    .logo {
+        font-size: 2rem;
+    }
+}
+
+/* Кастомный скроллбар для темной темы */
+.register-card::-webkit-scrollbar {
+    width: 6px;
+}
+
+.register-card::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.register-card::-webkit-scrollbar-thumb {
+    background: #333333;
+    border-radius: 10px;
+}
+
+.register-card::-webkit-scrollbar-thumb:hover {
+    background: #444444;
+}

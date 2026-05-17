@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Личный кабинет | Автопрокат</title>
+    <link rel="stylesheet" href="ProfilePage.css">
+</head>
+
+<body>
+    <!-- Шапка будет загружена сюда -->
+    <header id="main-header"></header>
+
+    <!-- Основной контент -->
+    <main>
+        <!-- Приветствие и статус -->
+        <section class="welcome-section">
+            <div class="welcome-card">
+                <h1>Загрузка...</h1>
+                <div class="status-badge">
+                    <span class="status-icon">⭐</span>
+                    <span class="status-text">Постоянный клиент</span>
+                    <span class="discount">Скидка 10%</span>
+                </div>
+                <div class="bonus-points">
+                    <span>Бонусные баллы: 1250</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Навигация по разделам -->
+        <div class="profile-tabs">
+            <button class="tab-btn active" data-tab="info">Мои данные</button>
+            <button class="tab-btn" data-tab="orders">Мои заказы</button>
+            <button class="tab-btn" data-tab="history">История аренды</button>
+            <button class="tab-btn" data-tab="settings">Настройки</button>
+        </div>
+
+        <!-- Контент табов -->
+        <div class="tab-content">
+            <!-- Мои данные -->
+            <div id="info" class="tab-pane active">
+                <div class="profile-card">
+                    <h2>Личная информация</h2>
+                    <div class="info-row">
+                        <span class="label">Фамилия:</span>
+                        <span class="value" id="user-lastname">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Имя:</span>
+                        <span class="value" id="user-firstname">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Отчество:</span>
+                        <span class="value" id="user-middlename">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Телефон:</span>
+                        <span class="value" id="user-phone">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Email:</span>
+                        <span class="value" id="user-email">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Адрес:</span>
+                        <span class="value" id="user-address">—</span>
+                    </div>
+                    <button class="edit-btn">Редактировать профиль</button>
+                </div>
+
+                <div class="profile-card">
+                    <h2>Паспортные данные</h2>
+                    <div class="info-row">
+                        <span class="label">Серия и номер:</span>
+                        <span class="value">45 12 345678</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Кем выдан:</span>
+                        <span class="value">ОВД района Центральный г. Москвы</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Дата выдачи:</span>
+                        <span class="value">15.03.2018</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Мои заказы (Активные) -->
+            <div id="orders" class="tab-pane">
+                <h2>Активные заказы</h2>
+                
+                <div class="order-card">
+                    <div class="order-header">
+                        <h3>Заказ №12345</h3>
+                        <span class="order-status active">Активен</span>
+                    </div>
+                    <div class="order-details">
+                        <div class="car-info">
+                            <div>
+                                <h4>Toyota Camry 2020</h4>
+                                <p>Тип: Седан | Пробег: 45 000 км</p>
+                            </div>
+                        </div>
+                        <div class="dates">
+                            <div class="date-item">
+                                <span class="date-label">Дата выдачи:</span>
+                                <span class="date-value">15.02.2026</span>
+                            </div>
+                            <div class="date-item">
+                                <span class="date-label">Дата возврата:</span>
+                                <span class="date-value">20.02.2026</span>
+                            </div>
+                        </div>
+                        <div class="price-info">
+                            <span class="price-label">Стоимость:</span>
+                            <span class="price-value">12 600₽</span>
+                            <span class="price-note">(с учётом скидки 10%)</span>
+                        </div>
+                    </div>
+                    <div class="order-actions">
+                        <button class="action-btn extend">Продлить аренду</button>
+                        <button class="action-btn return">Вернуть автомобиль</button>
+                        <button class="action-btn pay">Оплатить</button>
+                    </div>
+                </div>
+
+                <div class="order-card">
+                    <div class="order-header">
+                        <h3>Заказ №12346</h3>
+                        <span class="order-status pending">Ожидает оплаты</span>
+                    </div>
+                    <div class="order-details">
+                        <div class="car-info">
+                            <div>
+                                <h4>Kia Rio 2022</h4>
+                                <p>Тип: Седан | Пробег: 25 000 км</p>
+                            </div>
+                        </div>
+                        <div class="dates">
+                            <div class="date-item">
+                                <span class="date-label">Дата выдачи:</span>
+                                <span class="date-value">01.03.2026</span>
+                            </div>
+                            <div class="date-item">
+                                <span class="date-label">Дата возврата:</span>
+                                <span class="date-value">05.03.2026</span>
+                            </div>
+                        </div>
+                        <div class="price-info">
+                            <span class="price-label">Стоимость:</span>
+                            <span class="price-value">8 800₽</span>
+                            <span class="price-note">(с учётом скидки 10%)</span>
+                        </div>
+                    </div>
+                    <div class="order-actions">
+                        <button class="action-btn extend">Продлить аренду</button>
+                        <button class="action-btn pay primary">Оплатить сейчас</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- История аренды -->
+            <div id="history" class="tab-pane">
+                <h2>История аренды</h2>
+                
+                <div class="history-card">
+                    <div class="history-header">
+                        <h3>Заказ №12340</h3>
+                        <span class="history-status completed">Завершён</span>
+                    </div>
+                    <div class="history-details">
+                        <div class="car-info">
+                            <div>
+                                <h4>BMW X5 2021</h4>
+                                <p>Тип: Внедорожник</p>
+                            </div>
+                        </div>
+                        <div class="dates">
+                            <div class="date-item">
+                                <span class="date-label">Период:</span>
+                                <span class="date-value">10.01.2026 - 15.01.2026</span>
+                            </div>
+                        </div>
+                        <div class="price-info">
+                            <span class="price-label">Стоимость:</span>
+                            <span class="price-value">17 500₽</span>
+                        </div>
+                    </div>
+                    <button class="history-btn">Подробнее</button>
+                </div>
+
+                <div class="history-card">
+                    <div class="history-header">
+                        <h3>Заказ №12335</h3>
+                        <span class="history-status completed">Завершён</span>
+                    </div>
+                    <div class="history-details">
+                        <div class="car-info">
+                            <div>
+                                <h4>Mercedes E-Class 2021</h4>
+                                <p>Тип: Седан</p>
+                            </div>
+                        </div>
+                        <div class="dates">
+                            <div class="date-item">
+                                <span class="date-label">Период:</span>
+                                <span class="date-value">25.12.2025 - 30.12.2025</span>
+                            </div>
+                        </div>
+                        <div class="price-info">
+                            <span class="price-label">Стоимость:</span>
+                            <span class="price-value">20 000₽</span>
+                        </div>
+                    </div>
+                    <button class="history-btn">Подробнее</button>
+                </div>
+
+                <div class="history-card">
+                    <div class="history-header">
+                        <h3>Заказ №12330</h3>
+                        <span class="history-status completed">Завершён</span>
+                    </div>
+                    <div class="history-details">
+                        <div class="car-info">
+                            <div>
+                                <h4>Toyota Camry 2020</h4>
+                                <p>Тип: Седан</p>
+                            </div>
+                        </div>
+                        <div class="dates">
+                            <div class="date-item">
+                                <span class="date-label">Период:</span>
+                                <span class="date-value">05.12.2025 - 10.12.2025</span>
+                            </div>
+                        </div>
+                        <div class="price-info">
+                            <span class="price-label">Стоимость:</span>
+                            <span class="price-value">14 000₽</span>
+                        </div>
+                    </div>
+                    <button class="history-btn">Подробнее</button>
+                </div>
+            </div>
+
+            <!-- Настройки -->
+            <div id="settings" class="tab-pane">
+                <div class="profile-card">
+                    <h2>Настройки профиля</h2>
+                    
+                    <div class="setting-group">
+                        <label>Уведомления по email:</label>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-group">
+                        <label>SMS-уведомления:</label>
+                        <label class="switch">
+                            <input type="checkbox" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-group">
+                        <label>Получать новости и акции:</label>
+                        <label class="switch">
+                            <input type="checkbox">
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <button class="save-btn">Сохранить настройки</button>
+                </div>
+
+                <div class="profile-card">
+                    <h2>Смена пароля</h2>
+                    <form class="password-form">
+                        <div class="form-group">
+                            <label>Текущий пароль:</label>
+                            <input type="password" placeholder="Введите текущий пароль">
+                        </div>
+                        <div class="form-group">
+                            <label>Новый пароль:</label>
+                            <input type="password" placeholder="Введите новый пароль">
+                        </div>
+                        <div class="form-group">
+                            <label>Подтвердите пароль:</label>
+                            <input type="password" placeholder="Повторите пароль">
+                        </div>
+                        <button type="submit" class="save-btn">Изменить пароль</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Футер -->
+    <footer>
+        <p>&copy; 2026 GLIDE. Все права защищены.</p>
+    </footer>
+
+    <!-- Firebase SDK -->
+    <script type="module">
+        // Import Firebase functions
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-auth.js";
+        import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+        // Your web app's Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBvTUKyMmMbAeaPGjthVaIlrLiTQ6h1Q44",
+            authDomain: "glide-46a7a.firebaseapp.com",
+            projectId: "glide-46a7a",
+            storageBucket: "glide-46a7a.firebasestorage.app",
+            messagingSenderId: "134406737540",
+            appId: "1:134406737540:web:afd566595eed2c3fb8fcd1",
+            measurementId: "G-ZGY7N1SPZB"
+        };
+
+        // Initialize Firebase
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        // Load header
+        fetch('../Head/head.html')
+            .then(response => response.text())
+            .then(data => {
+                document.getElementById('main-header').innerHTML = data;
+            });
+
+        // Check authentication and load user data
+        function checkAuthAndLoadProfile() {
+            onAuthStateChanged(auth, async (user) => {
+                if (user) {
+                    try {
+                        // Get user data from Firestore
+                        const userDoc = await getDoc(doc(db, 'users', user.uid));
+                        if (userDoc.exists()) {
+                            const userData = userDoc.data();
+                            
+                            // Update UI with user data
+                            document.querySelector('.welcome-card h1').textContent = 
+                                `Добро пожаловать, ${userData.firstName}!`;
+                            document.getElementById('user-lastname').textContent = userData.lastName || '—';
+                            document.getElementById('user-firstname').textContent = userData.firstName || '—';
+                            document.getElementById('user-middlename').textContent = userData.middleName || '—';
+                            document.getElementById('user-phone').textContent = userData.phone || '—';
+                            document.getElementById('user-email').textContent = userData.email || '—';
+                            document.getElementById('user-address').textContent = userData.address || '—';
+                            
+                            // Update user info in header if exists
+                            const userNameElements = document.querySelectorAll('.user-name');
+                            userNameElements.forEach(el => {
+                                el.textContent = `${userData.firstName} ${userData.lastName}`;
+                            });
+                        }
+                    } catch (error) {
+                        console.error('Error loading user data:', error);
+                    }
+                } else {
+                    // Redirect to login if not authenticated
+                    window.location.href = '../LoginPage/LoginPage.html';
+                }
+            });
+        }
+
+        // Logout function
+        function logout() {
+            signOut(auth).then(() => {
+                localStorage.removeItem('user');
+                window.location.href = '../LoginPage/LoginPage.html';
+            }).catch((error) => {
+                console.error('Logout error:', error);
+            });
+        }
+
+        // Tab switching
+        document.querySelectorAll('.tab-btn').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.tab-btn').forEach(btn => {
+                    btn.classList.remove('active');
+                });
+                button.classList.add('active');
+                
+                document.querySelectorAll('.tab-pane').forEach(pane => {
+                    pane.classList.remove('active');
+                });
+                const tabId = button.getAttribute('data-tab');
+                document.getElementById(tabId).classList.add('active');
+            });
+        });
+
+        // Logout button handler
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('logout-btn')) {
+                e.preventDefault();
+                logout();
+            }
+        });
+
+        // Initialize profile page
+        checkAuthAndLoadProfile();
+    </script>
+</body>
+</html>

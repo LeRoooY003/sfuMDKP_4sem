@@ -1,0 +1,626 @@
+/* Импорт шрифтов GLIDE */
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Unbounded:wght@400;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Manrope', sans-serif;
+    background-color: #0f0f0f; /* Темный фон */
+    color: #e0e0e0;
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* Глобальная сетка на фоне */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* --- Боковое меню --- */
+.sidebar {
+    width: 260px;
+    background-color: #151515;
+    border-right: 1px solid #2a2a2a;
+    color: white;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 100;
+}
+
+.sidebar-header {
+    padding: 2rem 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid #222;
+}
+
+.logo {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.5rem;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+}
+
+.admin-name {
+    font-size: 0.8rem;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.sidebar-nav {
+    flex: 1;
+    padding: 1.5rem 1rem;
+}
+
+.nav-btn {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    padding: 1rem 1.2rem;
+    background: none;
+    border: none;
+    border-radius: 10px;
+    color: #888;
+    text-align: left;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: all 0.3s;
+    gap: 1rem;
+    font-family: 'Manrope', sans-serif;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.nav-btn:hover {
+    background-color: #1f1f1f;
+    color: #fff;
+}
+
+.nav-btn.active {
+    background-color: #ffffff;
+    color: #000000;
+    font-weight: 700;
+}
+
+.sidebar-footer {
+    padding: 1.5rem;
+    border-top: 1px solid #222;
+}
+
+.logout-btn {
+    display: block;
+    width: 100%;
+    padding: 0.8rem;
+    background-color: transparent;
+    color: #ff4d4d;
+    text-decoration: none;
+    text-align: center;
+    border: 1px solid #333;
+    border-radius: 8px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    transition: all 0.3s ease;
+}
+
+.logout-btn:hover {
+    background-color: #ff4d4d;
+    color: #fff;
+    border-color: #ff4d4d;
+}
+
+/* --- Основной контент --- */
+.main-content {
+    flex: 1;
+    margin-left: 260px;
+    padding: 3rem;
+    overflow-y: auto;
+}
+
+.tab-content {
+    display: none;
+}
+
+.tab-content.active {
+    display: block;
+    animation: fadeIn 0.4s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Статистика --- */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.stat-card {
+    background-color: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    color: white;
+    padding: 1.5rem;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    box-shadow: none;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    border-color: #444;
+}
+
+/* Убираем яркие градиенты, делаем строгий стиль */
+.stat-card:nth-child(n) {
+    background-color: #1a1a1a;
+}
+
+.stat-icon {
+    font-size: 2.5rem;
+    background-color: #222;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+}
+
+.stat-info {
+    flex: 1;
+}
+
+.stat-label {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 0.5rem;
+}
+
+.stat-value {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+    color: #fff;
+}
+
+.stat-change {
+    font-size: 0.8rem;
+    color: #666;
+    opacity: 1;
+}
+
+.stat-change.positive { color: #4ade80; }
+.stat-change.negative { color: #ff4d4d; }
+
+/* --- Быстрые действия и Карточки --- */
+.quick-actions, .recent-activity, .table-container, .settings-card, .report-summary, .report-filters {
+    background-color: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 16px;
+    padding: 2rem;
+    box-shadow: none;
+    margin-bottom: 2rem;
+}
+
+.quick-actions h2, .recent-activity h2, .settings-card h2, .report-summary h2, .report-chart h3, .report-details h3 {
+    font-family: 'Unbounded', sans-serif;
+    color: #ffffff;
+    margin-bottom: 1.5rem;
+    font-size: 1.2rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.action-btn {
+    padding: 0.8rem 1.5rem;
+    margin-right: 0.5rem;
+    background-color: #2a2a2a;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: 'Unbounded', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    transition: all 0.3s;
+}
+
+.action-btn:hover {
+    background-color: #333;
+    border-color: #444;
+    transform: translateY(-2px);
+}
+
+.action-btn.primary {
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+}
+
+.action-btn.primary:hover {
+    background-color: #e0e0e0;
+}
+
+/* --- Активность --- */
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.activity-item {
+    display: flex;
+    gap: 1rem;
+    padding: 1rem;
+    background-color: #222;
+    border-radius: 10px;
+    border: 1px solid #2a2a2a;
+    transition: all 0.3s;
+}
+
+.activity-item:hover {
+    background-color: #252525;
+    border-color: #333;
+    transform: translateX(5px);
+}
+
+.activity-icon {
+    font-size: 1.5rem;
+}
+
+.activity-info {
+    flex: 1;
+}
+
+.activity-title {
+    font-weight: 600;
+    color: #fff;
+    margin-bottom: 0.3rem;
+}
+
+.activity-desc {
+    color: #888;
+    font-size: 0.9rem;
+    margin-bottom: 0.3rem;
+}
+
+.activity-time {
+    color: #555;
+    font-size: 0.8rem;
+}
+
+/* --- Таблицы и Кнопки --- */
+.table-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.btn {
+    padding: 0.8rem 1.5rem;
+    background-color: #2a2a2a;
+    color: white;
+    border: 1px solid #333;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    font-family: 'Unbounded', sans-serif;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    transition: all 0.3s;
+}
+
+.btn:hover {
+    background-color: #333;
+    border-color: #444;
+}
+
+.btn.primary {
+    background-color: #ffffff;
+    color: #000000;
+    border: none;
+}
+
+.btn.primary:hover {
+    background-color: #e0e0e0;
+}
+
+.btn.save {
+    background-color: #ffffff;
+    color: #000;
+    width: 100%;
+}
+
+.search-box input {
+    padding: 0.8rem 1.2rem;
+    background-color: #222;
+    border: 1px solid #333;
+    border-radius: 8px;
+    font-size: 1rem;
+    width: 300px;
+    color: #fff;
+    font-family: 'Manrope', sans-serif;
+    transition: border-color 0.3s;
+}
+
+.search-box input:focus {
+    outline: none;
+    border-color: #ffffff;
+}
+
+.table-container {
+    padding: 0;
+    overflow: hidden;
+    background-color: #1a1a1a;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+table th {
+    background-color: #222;
+    color: #888;
+    padding: 1.2rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    border-bottom: 1px solid #333;
+}
+
+table td {
+    padding: 1.2rem;
+    border-bottom: 1px solid #2a2a2a;
+    color: #e0e0e0;
+}
+
+table tr:hover {
+    background-color: #1f1f1f;
+}
+
+/* Статусы в таблицах - монохромные с акцентами */
+.status-badge {
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    font-family: 'Unbounded', sans-serif;
+}
+
+.status-badge.available { background-color: rgba(74, 222, 128, 0.1); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.2); }
+.status-badge.rented { background-color: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid rgba(255, 255, 255, 0.2); }
+.status-badge.maintenance { background-color: rgba(250, 204, 21, 0.1); color: #facd15; border: 1px solid rgba(250, 204, 21, 0.2); }
+.status-badge.premium { background-color: rgba(255, 255, 255, 0.1); color: #fff; border: 1px solid #fff; }
+.status-badge.regular { background-color: #222; color: #888; border: 1px solid #333; }
+.status-badge.pending { background-color: rgba(250, 204, 21, 0.1); color: #facd15; border: 1px solid rgba(250, 204, 21, 0.2); }
+.status-badge.active { background-color: rgba(74, 222, 128, 0.1); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.2); }
+.status-badge.paid { background-color: rgba(74, 222, 128, 0.1); color: #4ade80; border: 1px solid rgba(74, 222, 128, 0.2); }
+
+.table-btn {
+    padding: 0.5rem 0.8rem;
+    margin: 0 0.2rem;
+    background-color: #222;
+    border: 1px solid #333;
+    color: #fff;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.table-btn:hover {
+    background-color: #333;
+    border-color: #444;
+    transform: scale(1.05);
+}
+
+/* Цвета кнопок действий в таблице приглушенные */
+.table-btn.edit { border-color: #3b82f6; color: #3b82f6; background: transparent; }
+.table-btn.edit:hover { background: #3b82f6; color: #fff; }
+
+.table-btn.delete { border-color: #ef4444; color: #ef4444; background: transparent; }
+.table-btn.delete:hover { background: #ef4444; color: #fff; }
+
+.table-btn.view { border-color: #a855f7; color: #a855f7; background: transparent; }
+.table-btn.view:hover { background: #a855f7; color: #fff; }
+
+.table-btn.complete { border-color: #22c55e; color: #22c55e; background: transparent; }
+.table-btn.complete:hover { background: #22c55e; color: #fff; }
+
+.table-btn.extend { border-color: #eab308; color: #eab308; background: transparent; }
+.table-btn.extend:hover { background: #eab308; color: #000; }
+
+.table-btn.return { border-color: #14b8a6; color: #14b8a6; background: transparent; }
+.table-btn.return:hover { background: #14b8a6; color: #fff; }
+
+/* --- Настройки --- */
+.settings-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 0;
+    border-bottom: 1px solid #2a2a2a;
+}
+
+.setting-item:last-child {
+    border-bottom: none;
+}
+
+.setting-item label {
+    color: #e0e0e0;
+    font-weight: 500;
+}
+
+.setting-item input {
+    width: 100px;
+    padding: 0.6rem;
+    background-color: #222;
+    border: 1px solid #333;
+    border-radius: 6px;
+    color: #fff;
+    text-align: right;
+    font-weight: bold;
+    font-family: 'Unbounded', sans-serif;
+}
+
+.setting-item input:focus {
+    outline: none;
+    border-color: #fff;
+}
+
+/* --- Отчеты --- */
+.report-filters {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.filter-group label {
+    font-weight: 500;
+    color: #888;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+.filter-group select {
+    padding: 0.8rem;
+    background-color: #222;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1rem;
+    min-width: 150px;
+}
+
+.summary-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.summary-item {
+    padding: 1.5rem;
+    background-color: #222;
+    border: 1px solid #333;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.summary-item.total {
+    background: #ffffff;
+    border-color: #ffffff;
+}
+
+.summary-label {
+    font-size: 0.9rem;
+    color: #888;
+    margin-bottom: 0.5rem;
+}
+
+.summary-item.total .summary-label {
+    color: #000;
+}
+
+.summary-value {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #fff;
+    font-family: 'Unbounded', sans-serif;
+}
+
+.summary-value.positive { color: #4ade80; }
+.summary-value.negative { color: #ff4d4d; }
+
+.summary-item.total .summary-value {
+    color: #000;
+    font-size: 2rem;
+}
+
+.report-chart {
+    margin-bottom: 2rem;
+}
+
+.chart-placeholder {
+    background-color: #222;
+    border: 1px dashed #444;
+    padding: 3rem;
+    border-radius: 12px;
+    text-align: center;
+    color: #666;
+    font-size: 1.2rem;
+}
+
+.details-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+}
+
+.detail-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem;
+    background-color: #222;
+    border: 1px solid #333;
+    border-radius: 8px;
+    color: #e0e0e0;
+}
+
+/* --- Адаптивность --- */
+@media (max-width: 1024px) {
+    .sidebar { width: 80px; }
+    .sidebar-header .logo, .admin-name, .nav-btn .text { display: none; }
+    .nav-btn { justify-content: center; padding: 1.2rem; }
+    .main-content { margin-left: 80px; padding: 1.5rem; }
+    .logo { font-size: 1.2rem; align-items: center; }
+}
+
+@media (max-width: 768px) {
+    .sidebar { width: 70px; }
+    .main-content { margin-left: 70px; padding: 1rem; }
+    .stats-grid, .settings-grid, .summary-grid { grid-template-columns: 1fr; }
+    .table-actions { flex-direction: column; align-items: stretch; }
+    .search-box input { width: 100%; }
+}
